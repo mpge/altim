@@ -22,7 +22,7 @@ question: **what are my AI coding tools consuming right now?**
   </picture>
 </div>
 
-> **Status: pre-release.** It builds and passes its tests on Windows, Ubuntu and macOS, and runs
+> **Status: 0.1, early.** It builds and passes its tests on Windows, Ubuntu and macOS, and runs
 > daily on Windows. Nobody has yet run it on a Mac or a Linux desktop, so the tray icon,
 > notifications and start-at-login are unverified there.
 
