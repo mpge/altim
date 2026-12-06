@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Altim: AI usage, at a glance</title>
+<meta name="description" content="A lightweight, local-first desktop monitor for AI coding agent usage. It sits in your tray, menu bar or status area and shows what your AI coding tools are consuming right now.">
+<link rel="canonical" href="https://altim.dev/">
+<meta property="og:title" content="Altim: AI usage, at a glance">
+<meta property="og:description" content="A lightweight, local-first desktop monitor for AI coding agent usage.">
+<meta property="og:url" content="https://altim.dev/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://altim.dev/images/dashboard-light.png">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0C0D" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/images/altim-64.png" type="image/png">
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <a class="brand" href="/" aria-label="Altim, home">
+    <picture>
+      <source srcset="/images/altim-white-64.png" media="(prefers-color-scheme: dark)">
+      <img src="/images/altim-template-64.png" width="20" height="20" alt="">
+    </picture>
+    <span>Altim</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="https://github.com/mpge/altim/tree/main/docs">Docs</a>
+    <a href="https://github.com/mpge/altim">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-text">
+      <h1 id="hero-title">AI usage, at a glance.</h1>
+      <p class="lede">Altim is a lightweight, local-first desktop monitor for AI coding agents. It sits in your system tray, menu bar or status area and answers one question: what are my AI coding tools consuming right now?</p>
+      <p class="actions">
+        <a class="button primary" href="#build">Build from source</a>
+        <a class="button" href="https://github.com/mpge/altim">Source on GitHub</a>
+      </p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Pre-release. No build has been published yet, so the way to run Altim today is to build it.</p>
+    </div>
+    <figure class="popup">
+      <picture>
+        <source srcset="/images/popup-dark.png" media="(prefers-color-scheme: dark)">
+        <img src="/images/popup-light.png" width="318" height="615" alt="Altim's tray popup: a dial reading 54% weekly usage for Codex, with session and weekly figures for each provider and the time until each resets.">
+      </picture>
+    </figure>
+  </section>
+
+  <section class="band" aria-labelledby="shows-title">
+    <div class="split">
+      <div>
+        <h2 id="shows-title">What it shows</h2>
+        <ul class="facts">
+          <li>Session and weekly usage against each provider's limits</li>
+          <li>Time until the next reset</li>
+          <li>Token counts where a provider exposes them</li>
+          <li>Whether an agent is working right now, and when it was last active</li>
+          <li>Local usage history over 24 hours, 7 days and 30 days</li>
+          <li>A year of daily usage as a calendar map, one square per day per provider</li>
+        </ul>
+        <p class="note">Altim lives in the tray, not in a window. The first launch opens the dashboard once so you can find it; after that it starts quietly.</p>
+      </div>
+      <figure class="shot">
+        <picture>
+          <source srcset="/images/dashboard-dark.png" media="(prefers-color-scheme: dark)">
+          <img src="/images/dashboard-light.png" width="1120" height="900" loading="lazy" alt="Altim's dashboard: dials for weekly usage per provider, a session meter, reset times, usage history and recent agent activity.">
+        </picture>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="numbers-title">
+    <div class="split">
+      <div>
+        <h2 id="numbers-title">It never invents numbers</h2>
+        <p>Every metric is traced to a documented local source in <a href="https://github.com/mpge/altim/blob/main/PROVIDERS.md">PROVIDERS.md</a>. Anything that cannot be read reliably is shown as unavailable rather than estimated.</p>
+        <p>Gemini CLI is the clearest case: it keeps its real remaining quota only in the memory of a running process, so Altim reports its tokens and no percentage at all.</p>
+      </div>
+      <div class="table">
+        <table>
+          <caption>Providers</caption>
+          <thead><tr><th scope="col">Provider</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            <tr><td>Claude, Claude Code</td><td>In development</td></tr>
+            <tr><td>OpenAI Codex</td><td>In development</td></tr>
+            <tr><td>Google Gemini CLI</td><td>In development, token history only</td></tr>
+            <tr><td>Cursor, GitHub Copilot</td><td>Planned</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="perf-title">
+    <div class="split">
+      <div>
+        <h2 id="perf-title">Light on the machine it watches</h2>
+        <p>Each figure has a budget, and each meter reads the measurement against it. The rail ends at the budget; the scale tightens toward it.</p>
+        <p class="note">Measured on Windows 11, shipping build, with an agent working throughout. <a href="https://github.com/mpge/altim/blob/main/docs/PERFORMANCE.md">PERFORMANCE.md</a> has what each number excludes and how to measure it yourself.</p>
+      </div>
+      <ul class="readings">
+        <li>
+          <div class="reading-head"><span class="metric">Cold start to tray icon</span><span class="figure">229ms</span></div>
+          <div class="meter" role="img" aria-label="229 milliseconds, 29% of the 800 millisecond budget" style="--level: 28.625%"><span class="rail"><span class="fill"></span></span><span class="scale"><i></i><i></i><i></i></span><span class="index"></span></div>
+          <span class="budget">Budget under 800ms</span>
+        </li>
+        <li>
+          <div class="reading-head"><span class="metric">Popup open, already warm</span><span class="figure">8.4ms</span></div>
+          <div class="meter" role="img" aria-label="8.4 milliseconds, 8% of the 100 millisecond budget" style="--level: 8.4%"><span class="rail"><span class="fill"></span></span><span class="scale"><i></i><i></i><i></i></span><span class="index"></span></div>
+          <span class="budget">Budget under 100ms</span>
+        </li>
+        <li>
+          <div class="reading-head"><span class="metric">CPU while idle, Altim and its children</span><span class="figure">3.1%</span></div>
+          <div class="meter" role="img" aria-label="3.1% of one core, 62% of the 5% budget" style="--level: 62%"><span class="rail"><span class="fill"></span></span><span class="scale"><i></i><i></i><i></i></span><span class="index"></span></div>
+          <span class="budget">Budget under 5% of one core</span>
+        </li>
+        <li>
+          <div class="reading-head"><span class="metric">Idle private working set</span><span class="figure">42MB</span></div>
+          <div class="meter" role="img" aria-label="42 megabytes, 76% of the 55 megabyte budget" style="--level: 76.36%"><span class="rail"><span class="fill"></span></span><span class="scale"><i></i><i></i><i></i></span><span class="index"></span></div>
+          <span class="budget">Budget under 55MB</span>
+        </li>
+        <li>
+          <div class="reading-head"><span class="metric">Database, per year</span><span class="figure">~4.4MB</span></div>
+          <div class="meter" role="img" aria-label="About 4.4 megabytes a year, 88% of the 5 megabyte budget" style="--level: 88%"><span class="rail"><span class="fill"></span></span><span class="scale"><i></i><i></i><i></i></span><span class="index"></span></div>
+          <span class="budget">Budget under 5MB a year</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="privacy-title">
+    <div class="split">
+      <h2 id="privacy-title">Your usage stays on your machine</h2>
+      <div>
+        <p>Altim reads usage metadata only and stores it in a local SQLite database. It never transmits prompts, source code, repository contents, conversation contents, commands or filenames anywhere.</p>
+        <p>It opens one socket of its own, and it is not about your usage: once a day it asks GitHub whether a newer release exists. The request carries an IP address and Altim's version and nothing else, and you can switch it off in settings. <a href="https://github.com/mpge/altim/blob/main/PRIVACY.md">PRIVACY.md</a> sets out what is read, what is stored and what never leaves.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="build" aria-labelledby="build-title">
+    <div class="split">
+      <div>
+        <h2 id="build-title">Build it</h2>
+        <p>Altim runs on Windows, macOS and Linux. It needs the .NET 10 SDK and nothing else.</p>
+        <p class="note">It builds and passes its tests on Windows, Ubuntu and macOS, and runs daily on Windows. Nobody has yet run it on a Mac or a Linux desktop, so the tray icon, notifications and start at login are unverified there.</p>
+      </div>
+      <div>
+        <div class="code">
+          <pre><code>git clone https://github.com/mpge/altim
+cd altim
+dotnet build Altim.sln -c Release
+dotnet run --project src/Altim.App</code></pre>
+        </div>
+        <p class="note">The release pipeline builds installers for Windows, macOS and Linux, but none has been published yet. <a href="https://github.com/mpge/altim/blob/main/docs/INSTALL.md">INSTALL.md</a> has the per-platform steps for when one is.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <p>Altim is open source under the <a href="https://github.com/mpge/altim/blob/main/LICENSE">MIT license</a>. It is an independent project, not affiliated with or endorsed by Anthropic, OpenAI or Google; their names and marks appear only to identify which of your own tools a figure belongs to. <a href="https://github.com/mpge/altim/blob/main/TRADEMARKS.md">Trademarks</a></p>
+  <nav aria-label="Project links">
+    <a href="https://github.com/mpge/altim">Source</a>
+    <a href="https://github.com/mpge/altim/issues">Issues</a>
+    <a href="https://github.com/mpge/altim/blob/main/SECURITY.md">Security</a>
+  </nav>
+</footer>
+</body>
+</html>
