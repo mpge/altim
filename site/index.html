@@ -41,10 +41,10 @@
       <h1 id="hero-title">AI usage, at a glance.</h1>
       <p class="lede">Altim is a lightweight, local-first desktop monitor for AI coding agents. It sits in your system tray, menu bar or status area and answers one question: what are my AI coding tools consuming right now?</p>
       <p class="actions">
-        <a class="button primary" href="#build">Build from source</a>
+        <a class="button primary" href="#download">Download</a>
         <a class="button" href="https://github.com/mpge/altim">Source on GitHub</a>
       </p>
-      <p class="status"><span class="dot" aria-hidden="true"></span>Pre-release. No build has been published yet, so the way to run Altim today is to build it.</p>
+      <p class="status"><span class="dot" aria-hidden="true"></span>Version 0.1.0, for Windows, macOS and Linux. Nothing is signed yet, so Windows and macOS warn the first time you open it.</p>
     </div>
     <figure class="popup">
       <picture>
@@ -89,9 +89,9 @@
           <caption>Providers</caption>
           <thead><tr><th scope="col">Provider</th><th scope="col">Status</th></tr></thead>
           <tbody>
-            <tr><td>Claude, Claude Code</td><td>In development</td></tr>
-            <tr><td>OpenAI Codex</td><td>In development</td></tr>
-            <tr><td>Google Gemini CLI</td><td>In development, token history only</td></tr>
+            <tr><td>Claude, Claude Code</td><td>In 0.1.0</td></tr>
+            <tr><td>OpenAI Codex</td><td>In 0.1.0</td></tr>
+            <tr><td>Google Gemini CLI</td><td>In 0.1.0, token history only</td></tr>
             <tr><td>Cursor, GitHub Copilot</td><td>Planned</td></tr>
           </tbody>
         </table>
@@ -146,12 +146,39 @@
     </div>
   </section>
 
+  <section class="band" id="download" aria-labelledby="download-title">
+    <div class="split">
+      <div>
+        <h2 id="download-title">Download</h2>
+        <p>Version 0.1.0, released December 6, 2026. <a href="https://github.com/mpge/altim/releases/tag/v0.1.0">Release notes</a></p>
+        <p class="note">Nothing is signed with a paid certificate yet. Windows shows a SmartScreen warning the first time: choose More info, then Run anyway. macOS refuses the first open: right-click the app and choose Open.</p>
+        <p class="note">Both Windows installers update themselves. The other downloads tell you when a newer version exists and leave the upgrade to you.</p>
+      </div>
+      <div>
+        <div class="table">
+          <table>
+            <caption>Downloads</caption>
+            <thead><tr><th scope="col">Platform</th><th scope="col">File</th></tr></thead>
+            <tbody>
+              <tr><td>Windows x64</td><td><a href="https://github.com/mpge/altim/releases/latest/download/Altim-win-Setup.exe">Installer</a> or <a href="https://github.com/mpge/altim/releases/latest/download/Altim-win-Portable.zip">portable zip</a></td></tr>
+              <tr><td>Windows on Arm</td><td><a href="https://github.com/mpge/altim/releases/latest/download/Altim-win-arm64-Setup.exe">Installer</a> or <a href="https://github.com/mpge/altim/releases/latest/download/Altim-win-arm64-Portable.zip">portable zip</a></td></tr>
+              <tr><td>macOS, Apple silicon</td><td><a href="https://github.com/mpge/altim/releases/download/v0.1.0/Altim-0.1.0-arm64.dmg">Disk image</a></td></tr>
+              <tr><td>macOS, Intel</td><td><a href="https://github.com/mpge/altim/releases/download/v0.1.0/Altim-0.1.0-x64.dmg">Disk image</a></td></tr>
+              <tr><td>Linux x64</td><td><a href="https://github.com/mpge/altim/releases/download/v0.1.0/Altim-0.1.0-x86_64.AppImage">AppImage</a>, <a href="https://github.com/mpge/altim/releases/download/v0.1.0/altim_0.1.0-1_amd64.deb">.deb</a> for Debian and Ubuntu, or <a href="https://github.com/mpge/altim/releases/download/v0.1.0/altim-0.1.0-1.x86_64.rpm">.rpm</a> for Fedora</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Every file is listed in <a href="https://github.com/mpge/altim/releases/download/v0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. The macOS and Linux builds have not yet been run on a real Mac or Linux desktop, so the tray icon, notifications and start at login are unverified there. <a href="https://github.com/mpge/altim/blob/main/docs/INSTALL.md">INSTALL.md</a> has the steps for each platform.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="build" aria-labelledby="build-title">
     <div class="split">
       <div>
-        <h2 id="build-title">Build it</h2>
+        <h2 id="build-title">Or build it</h2>
         <p>Altim runs on Windows, macOS and Linux. It needs the .NET 10 SDK and nothing else.</p>
-        <p class="note">It builds and passes its tests on Windows, Ubuntu and macOS, and runs daily on Windows. Nobody has yet run it on a Mac or a Linux desktop, so the tray icon, notifications and start at login are unverified there.</p>
+        <p class="note">It builds and passes its tests on Windows, Ubuntu and macOS.</p>
       </div>
       <div>
         <div class="code">
@@ -160,7 +187,6 @@ cd altim
 dotnet build Altim.sln -c Release
 dotnet run --project src/Altim.App</code></pre>
         </div>
-        <p class="note">The release pipeline builds installers for Windows, macOS and Linux, but none has been published yet. <a href="https://github.com/mpge/altim/blob/main/docs/INSTALL.md">INSTALL.md</a> has the per-platform steps for when one is.</p>
       </div>
     </div>
   </section>
